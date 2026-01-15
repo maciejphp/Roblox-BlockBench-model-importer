@@ -9,7 +9,7 @@ import  Object  from "@rbxts/object-utils";
 import  {t}  from "@rbxts/t";
 import { DuButton } from "DebugUi/DuButton";
 import { CreateBBModel } from "CreateBBModel";
-import { Janitor } from "@rbxts/janitor";
+
 const ChangeHistoryService = game.GetService("ChangeHistoryService")
 const Selection = game.GetService("Selection")
 
@@ -32,6 +32,8 @@ button.Click.Connect(() => {
 const root = createRoot(widget);
 
 Selection.SelectionChanged.Connect(() => {
+	const model = Selection.Get()[0] as Model | undefined;
+	if (model === undefined || !model.IsA("Model") || !model.HasTag("BBModel")) return;
 
 })
 
